@@ -172,6 +172,57 @@ def test_hospitality_in_a_car_dealer_title_is_not_enough():
     assert rejected is None
 
 
+def test_food_and_beverage_role_at_a_luxury_hotel_is_dropped():
+    assert (
+        screen(
+            _job(title="Food & Beverage Intern", company="Hyatt Regency Kuala Lumpur"),
+            RULES,
+        )
+        is None
+    )
+
+
+def test_baker_and_mixed_kitchen_titles_are_dropped():
+    assert screen(_job(title="Internship Baker/Pastry Chef", company="Wyndham Grand Bangsar"), RULES) is None
+    assert (
+        screen(
+            _job(
+                title="Hotel Internship - Front Office/F&B/Kitchen - The Chow Kit Hotel (KL)",
+                company="OHG Services",
+            ),
+            RULES,
+        )
+        is None
+    )
+
+
+def test_front_office_that_mentions_the_restaurant_in_the_description_stays():
+    kept = screen(
+        _job(
+            title="Front Office Intern",
+            company="Marriott International",
+            description="Coordinate with the food and beverage outlets when a guest asks.",
+        ),
+        RULES,
+    )
+    assert kept is not None
+
+
+def test_genting_as_a_place_name_in_another_companys_title_is_dropped():
+    rejected = screen(
+        _job(
+            title="Internship Trainee (KL/Selangor/JB/Genting)",
+            company="China State Construction Engineering",
+        ),
+        RULES,
+    )
+    assert rejected is None
+    kept = screen(_job(title="Internship - Digital Platform", company="Genting Malaysia Berhad"), RULES)
+    assert kept is not None
+    assert screen(_job(title="Admin / HR Internship", company="Genting Plantations Berhad"), RULES) is None
+    assert screen(_job(title="Internship - Secretarial", company="Genting Berhad"), RULES) is None
+
+
 def test_short_stay_operator_is_kept():
     kept = screen(
         _job(

@@ -20,17 +20,18 @@ def fetch(rules: dict[str, Any], lookback_days: int, token: str) -> tuple[list[d
         items = run_actor(
             ACTOR,
             {
-                "queries": list(rules.get("linkedin_queries") or []),
+                "queries": list(rules.get("linkedin_queries") or ["internship"]),
                 "locations": ["Kuala Lumpur", "Selangor"],
                 "jobType": ["internship"],
                 "datePostedSeconds": posted_seconds(lookback_days),
                 "fetchDetails": True,
-                "sortBy": "recent",
-                "maxJobs": 200,
-                "maxJobsPerSearch": 25,
+                # "recent" makes this actor repeat the search for hour, day, week, and month.
+                "sortBy": "relevant",
+                "maxJobs": 0,
+                "maxJobsPerSearch": 0,
             },
             token,
-            timeout_secs=1800,
+            timeout_secs=7200,
         )
     except Exception as exc:
         return [], str(exc)
