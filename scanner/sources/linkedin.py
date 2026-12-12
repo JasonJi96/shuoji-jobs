@@ -48,6 +48,21 @@ def search_inputs(rules: dict[str, Any], lookback_days: int) -> list[dict[str, A
                 "maxJobsPerSearch": cap,
             }
         )
+    # Industrial training, attachment and trainee are often not tagged as
+    # LinkedIn's internship type. Leave that filter off and decide locally.
+    title_queries = [item for item in (rules.get("linkedin_title_queries") or []) if str(item).strip()]
+    if title_queries:
+        inputs.append(
+            {
+                "queries": title_queries,
+                "locations": ["Kuala Lumpur", "Selangor"],
+                "datePostedSeconds": seconds,
+                "fetchDetails": True,
+                "sortBy": "relevant",
+                "maxJobs": 0,
+                "maxJobsPerSearch": 0,
+            }
+        )
     return inputs
 
 

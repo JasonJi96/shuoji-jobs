@@ -10,6 +10,12 @@ from scanner.textutil import clean_text, has_any, has_term
 
 WINDOW_START = date(2027, 1, 1)
 WINDOW_END = date(2027, 7, 31)
+# These count only in the title. "attachment" in a description is usually a file.
+_TITLE_TRAINING = re.compile(
+    r"\btrainees?\b|\bindustrial\s+attachment\b|\bstudent\s+attachment\b|\battachment\b",
+    flags=re.IGNORECASE,
+)
+_MANAGEMENT_TRAINEE = re.compile(r"\bmanagement\s+trainee\b", flags=re.IGNORECASE)
 
 _MONTHS = {
     "jan": 1,
@@ -256,12 +262,16 @@ def screen(job: dict[str, Any], rules: dict[str, Any]) -> dict[str, Any] | None:
     blob = "\n".join(part for part in (title, description, employment_type) if part)
 
     internship = _compile_internship(rules.get("internship_patterns") or [])
-    if not internship.search(blob):
+    # Management Trainee is a graduate programme, not the school's internship.
+    if _MANAGEMENT_TRAINEE.search(title):
+        return None
+    title_is_training = bool(_TITLE_TRAINING.search(title))
+    if not internship.search(blob) and not title_is_training:
         return None
     # JobStreet labels real internships as full time. Drop that label only when
     # the title itself is not an internship, so a full-time job that merely asks
     # for past internship experience does not get through.
-    title_is_internship = bool(internship.search(title))
+    title_is_internship = bool(internship.search(title) or title_is_training)
     labeled_full_time = bool(re.search(r"\bfull[\s-]?time\b|\bpermanent\b", employment_type, flags=re.IGNORECASE))
     if labeled_full_time and not title_is_internship:
         return None

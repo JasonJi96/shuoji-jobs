@@ -349,9 +349,15 @@ tiktok_topics:
   - 本地生活
   - 本地服务
 
-# 宽搜索。LinkedIn 空关键词会返回 0 条，所以只搜实习本身，雇主交给本地规则。
+# 宽搜索。LinkedIn 空关键词会返回 0 条，所以先搜实习本身。
+# 后面几条不套 LinkedIn 的实习类型，否则 Industrial Training 和 Trainee 会被它丢掉。
 linkedin_queries:
   - internship
+
+linkedin_title_queries:
+  - industrial training
+  - industrial attachment
+  - trainee
 
 # 留空表示按地点列出该时间窗里的全部职位，再在本地筛选。
 # 全量只跑吉隆坡和雪兰莪。其他州只按公司名搜，并且限制条数。

@@ -174,6 +174,24 @@ def test_malaysia_cruise_and_exhibition_employers_stay_without_opening_a_new_reg
     assert screen(_job(title="Front Office Intern", company="Marriott", location="Johor Bahru"), RULES) is None
 
 
+def test_trainee_and_attachment_titles_are_kept_and_management_trainee_is_not():
+    trainee = screen(
+        _job(title="Front Office Trainee", company="Marriott", employment_type="Full time"),
+        RULES,
+    )
+    assert trainee is not None
+    attachment = screen(_job(title="Industrial Attachment - Rooms", company="Hyatt"), RULES)
+    assert attachment is not None
+    assert screen(_job(title="Management Trainee", company="Marriott"), RULES) is None
+    assert (
+        screen(
+            _job(title="Marketing Executive", company="Marriott", description="See the attachment for details."),
+            RULES,
+        )
+        is None
+    )
+
+
 def test_malaysia_wide_ota_role_is_kept():
     kept = screen(
         _job(title="Marketing Intern", company="Klook", location="Malaysia", description="Remote within Malaysia."),
