@@ -62,5 +62,10 @@ def test_other_states_are_name_searches_not_full_listings():
     linkedin = search_inputs(PROFILE, 4)
     assert linkedin[0]["locations"] == ["Kuala Lumpur", "Selangor"]
     assert linkedin[0]["queries"] == ["internship"]
-    assert linkedin[1]["locations"] == ["Johor"]
-    assert linkedin[1]["maxJobs"] <= 50
+    assert linkedin[0]["jobType"] == ["internship"]
+    johor = [item for item in linkedin if item["locations"] == ["Johor"]]
+    assert len(johor) == 1 and johor[0]["maxJobs"] <= 50
+    titles = [item for item in linkedin if "trainee" in item["queries"]]
+    assert len(titles) == 1
+    assert "jobType" not in titles[0]
+    assert titles[0]["locations"] == ["Kuala Lumpur", "Selangor"]
