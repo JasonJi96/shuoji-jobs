@@ -1,8 +1,14 @@
 from datetime import datetime, timedelta, timezone
 
+from pathlib import Path
+
+import yaml
+
 from scanner.schedule import resolve_lookback, should_skip
-from scanner.sources.jobstreet import posted_within_bucket
-from scanner.sources.linkedin import posted_seconds
+from scanner.sources.jobstreet import posted_within_bucket, search_payloads
+from scanner.sources.linkedin import posted_seconds, search_inputs
+
+PROFILE = yaml.safe_load((Path(__file__).resolve().parents[1] / "profile" / "rules.yaml").read_text())
 
 RULES = {"interval_days": 3, "first_lookback_days": 30, "later_lookback_days": 4}
 NOW = datetime(2026, 12, 13, tzinfo=timezone.utc)
@@ -41,3 +47,20 @@ def test_jobstreet_uses_the_smallest_bucket_that_covers_the_window():
 def test_linkedin_window_is_capped_at_thirty_days():
     assert posted_seconds(4) == 4 * 86400
     assert posted_seconds(90) == 2592000
+
+
+def test_other_states_are_name_searches_not_full_listings():
+    jobstreet = search_payloads(PROFILE, 4)
+    full = [item for item in jobstreet if item["location"] in ("Kuala Lumpur", "Selangor")]
+    assert [item["location"] for item in full] == ["Kuala Lumpur", "Selangor"]
+    assert all("keywords" not in item and item["maxItems"] == 10000 for item in full)
+    named = [item for item in jobstreet if item["location"] == "Johor"]
+    assert len(named) == 1
+    assert named[0]["maxItems"] <= 80
+    assert named[0]["keywords"] == ["Legoland", "Merlin Entertainments"]
+
+    linkedin = search_inputs(PROFILE, 4)
+    assert linkedin[0]["locations"] == ["Kuala Lumpur", "Selangor"]
+    assert linkedin[0]["queries"] == ["internship"]
+    assert linkedin[1]["locations"] == ["Johor"]
+    assert linkedin[1]["maxJobs"] <= 50

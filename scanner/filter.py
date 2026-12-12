@@ -209,10 +209,11 @@ def _employer(title: str, company: str, description: str, rules: dict[str, Any])
     return None
 
 
-def _location_note(location: str, text: str, rules: dict[str, Any]) -> str | None:
+def _location_note(location: str, text: str, rules: dict[str, Any], nationwide: bool = False) -> str | None:
     places = list(rules.get("klang_valley") or [])
     words = list(rules.get("klang_valley_words") or [])
     excluded = list(rules.get("excluded_places") or [])
+    foreign = list(rules.get("foreign_places") or [])
     broad = list(rules.get("broad_location") or [])
 
     def is_klang(value: str) -> bool:
@@ -221,12 +222,19 @@ def _location_note(location: str, text: str, rules: dict[str, Any]) -> str | Non
     def is_excluded(value: str) -> bool:
         return bool(has_any(value, excluded))
 
+    def keep_outside_klang(value: str) -> str | None:
+        # Cruise and exhibition employers can sit in another Malaysian state.
+        # A foreign city still drops, and this does not pull that state's full listing.
+        if nationwide and not has_any(value, foreign):
+            return ""
+        return None
+
     loc = clean_text(location)
     if loc:
         if is_klang(loc):
             return ""
         if is_excluded(loc):
-            return None
+            return keep_outside_klang(loc)
         if has_any(loc, broad):
             return ""
         return None
@@ -234,7 +242,7 @@ def _location_note(location: str, text: str, rules: dict[str, Any]) -> str | Non
     if is_klang(text):
         return ""
     if is_excluded(text):
-        return None
+        return keep_outside_klang(text)
     return "地点未标明"
 
 
@@ -266,7 +274,7 @@ def screen(job: dict[str, Any], rules: dict[str, Any]) -> dict[str, Any] | None:
         return None
     category, reason = employer
 
-    note = _location_note(location, blob, rules)
+    note = _location_note(location, blob, rules, nationwide=category in {"cruise", "exhibition"})
     if note is None:
         return None
 

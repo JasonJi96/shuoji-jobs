@@ -151,12 +151,27 @@ def test_kl_cruise_tourism_events_and_exhibitions_are_kept():
 
 
 def test_cruise_and_exhibition_names_do_not_match_lookalikes():
-    for company in ("Royal Caribbean", "Messe Frankfurt", "Imaging Solutions", "Pico de Gallo"):
+    for company in ("Imaging Solutions", "Pico de Gallo", "Costa Coffee"):
         assert screen(_job(title="Marketing Intern", company=company), RULES) is None
     resort = screen(_job(title="Front Office Intern", company="Resorts World Awana"), RULES)
     assert resort is not None
     assert resort["category"] == "hotel"
     assert screen(_job(title="Chef Intern", company="Club Med"), RULES) is None
+
+
+def test_malaysia_cruise_and_exhibition_employers_stay_without_opening_a_new_region():
+    kept = screen(_job(title="Sales Intern", company="Royal Caribbean", location="Petaling Jaya"), RULES)
+    assert kept is not None
+    assert kept["category"] == "cruise"
+    johor = screen(_job(title="Marketing Intern", company="Legoland Malaysia", location="Iskandar Puteri, Johor"), RULES)
+    assert johor is not None
+    assert johor["category"] == "exhibition"
+    kingsmen = screen(_job(title="Project Intern", company="Kingsmen", location="Seri Kembangan"), RULES)
+    assert kingsmen is not None
+    assert screen(_job(title="Marketing Intern", company="Costa Coffee", location="Kuala Lumpur"), RULES) is None
+    assert screen(_job(title="Operations Intern", company="MSC Malaysia", location="Kuala Lumpur"), RULES) is None
+    assert screen(_job(title="Sales Intern", company="Royal Caribbean", location="Singapore"), RULES) is None
+    assert screen(_job(title="Front Office Intern", company="Marriott", location="Johor Bahru"), RULES) is None
 
 
 def test_malaysia_wide_ota_role_is_kept():

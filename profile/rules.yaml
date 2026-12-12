@@ -44,6 +44,8 @@ klang_valley:
   - setapak
   - wangsa maju
   - kajang
+  - seri kembangan
+  - serdang
   - bangi
   - sepang
   - mid valley
@@ -88,6 +90,15 @@ excluded_places:
   - seremban
   - labuan
   - miri
+
+# 国外城市。邮轮和会展可以留在马来西亚其他州，这些地方仍然丢掉。
+foreign_places:
+  - singapore
+  - bangkok
+  - jakarta
+  - bali
+  - phuket
+  - hong kong
 
 # 地点写成全国或远程，且雇主已命中时保留。
 broad_location:
@@ -266,8 +277,10 @@ ota_brands:
   - AirAsia MOVE
   - Wego
 
-# 吉隆坡有自己办公室的邮轮、旅游、赛事、会展。只看公司名和标题。
-# 只做销售代理的不收。雪兰莪或柔佛的办公室不收。
+# 邮轮、旅游、赛事、会展。只看公司名和标题。
+# 人在马来西亚即可，销售代理也算。国外城市不算。
+# 吉隆坡和雪兰莪的全量扫描已经盖住八打灵再也、沙登和吉隆坡市区。
+# 不要为了这几家去把其他州的全部职位拉下来。
 cruise_brands:
   - StarDream Cruises
   - StarDream
@@ -275,6 +288,12 @@ cruise_brands:
   - StarCruises
   - Star Cruises
   - Resorts World Cruises
+  - Royal Caribbean
+  - Norwegian Cruise Line
+  - Norwegian Cruise
+  - Princess Cruises
+  - MSC Cruises
+  - Costa Cruises
 
 tourism_brands:
   - Flight Centre
@@ -302,6 +321,16 @@ exhibition_brands:
   - Pico International
   - MCI Group
   - Pacific World
+  - Messe Frankfurt
+  - Messe Düsseldorf
+  - Messe Dusseldorf
+  - Deutsche Messe
+  - Messe Worldwide
+  - Reed Exhibitions
+  - Kingsmen
+  - Keb Projects
+  - Merlin Entertainments
+  - Legoland
 
 # 公司或标题是 TikTok / ByteDance，并且正文涉及酒旅或本地服务。
 tiktok_companies:
@@ -325,7 +354,22 @@ linkedin_queries:
   - internship
 
 # 留空表示按地点列出该时间窗里的全部职位，再在本地筛选。
+# 全量只跑吉隆坡和雪兰莪。其他州只按公司名搜，并且限制条数。
 jobstreet_keywords: []
+
+jobstreet_name_searches:
+  - location: Johor
+    keywords:
+      - Legoland
+      - Merlin Entertainments
+    max_jobs: 80
+
+linkedin_name_searches:
+  - location: Johor
+    queries:
+      - Legoland
+      - Merlin Entertainments
+    max_jobs: 50
 
 hiredly_ota_keywords: "Agoda, Trip.com, Ctrip, Skyscanner, Qunar, Booking.com, Klook, Traveloka, KKday, AirAsia MOVE, Wego, TikTok, ByteDance"
 
