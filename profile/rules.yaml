@@ -266,6 +266,43 @@ ota_brands:
   - AirAsia MOVE
   - Wego
 
+# 吉隆坡有自己办公室的邮轮、旅游、赛事、会展。只看公司名和标题。
+# 只做销售代理的不收。雪兰莪或柔佛的办公室不收。
+cruise_brands:
+  - StarDream Cruises
+  - StarDream
+  - Dream Cruises
+  - StarCruises
+  - Star Cruises
+  - Resorts World Cruises
+
+tourism_brands:
+  - Flight Centre
+  - FCM Travel
+  - BCD Travel
+  - JTB
+  - Japan Travel Bureau
+  - H.I.S.
+  - HIS Travel
+  - Amadeus
+  - Sabre
+  - WebBeds
+  - Web Beds
+  - Diethelm
+  - Club Med
+
+event_brands:
+  - Badminton World Federation
+  - BWF
+  - Asian Football Confederation
+  - IMG
+
+exhibition_brands:
+  - Informa
+  - Pico International
+  - MCI Group
+  - Pacific World
+
 # 公司或标题是 TikTok / ByteDance，并且正文涉及酒旅或本地服务。
 tiktok_companies:
   - TikTok

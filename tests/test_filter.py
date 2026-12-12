@@ -132,6 +132,33 @@ def test_kl_ota_offices_are_kept_and_companies_without_one_are_not():
         assert screen(_job(title="Marketing Intern", company=company), RULES) is None
 
 
+def test_kl_cruise_tourism_events_and_exhibitions_are_kept():
+    cases = (
+        ("StarDream Cruises", "cruise", "邮轮"),
+        ("Resorts World Cruises", "cruise", "邮轮"),
+        ("JTB Malaysia", "tourism", "旅游"),
+        ("Club Med", "tourism", "旅游"),
+        ("Badminton World Federation", "events", "赛事"),
+        ("IMG", "events", "赛事"),
+        ("Informa Markets Malaysia", "exhibition", "会展"),
+        ("Pacific World", "exhibition", "会展"),
+    )
+    for company, category, label in cases:
+        kept = screen(_job(title="Marketing Intern", company=company), RULES)
+        assert kept is not None
+        assert kept["category"] == category
+        assert kept["reason"].startswith(label)
+
+
+def test_cruise_and_exhibition_names_do_not_match_lookalikes():
+    for company in ("Royal Caribbean", "Messe Frankfurt", "Imaging Solutions", "Pico de Gallo"):
+        assert screen(_job(title="Marketing Intern", company=company), RULES) is None
+    resort = screen(_job(title="Front Office Intern", company="Resorts World Awana"), RULES)
+    assert resort is not None
+    assert resort["category"] == "hotel"
+    assert screen(_job(title="Chef Intern", company="Club Med"), RULES) is None
+
+
 def test_malaysia_wide_ota_role_is_kept():
     kept = screen(
         _job(title="Marketing Intern", company="Klook", location="Malaysia", description="Remote within Malaysia."),
