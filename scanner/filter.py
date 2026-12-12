@@ -191,6 +191,9 @@ def _employer(title: str, company: str, description: str, rules: dict[str, Any])
     company_keyword = has_any(company, rules.get("hotel_company_keywords") or [])
     if company_keyword:
         return "hotel", f"酒店 · {company_keyword}"
+    company_brand = has_any(company, rules.get("hotel_company_brands") or [])
+    if company_brand:
+        return "hotel", f"酒店 · {company_brand}"
     return None
 
 
@@ -241,6 +244,9 @@ def screen(job: dict[str, Any], rules: dict[str, Any]) -> dict[str, Any] | None:
     title_is_internship = bool(internship.search(title))
     labeled_full_time = bool(re.search(r"\bfull[\s-]?time\b|\bpermanent\b", employment_type, flags=re.IGNORECASE))
     if labeled_full_time and not title_is_internship:
+        return None
+    # Kitchen and F&B roles are out even when the hotel itself matches.
+    if has_any(title, rules.get("food_service_titles") or []):
         return None
 
     employer = _employer(title, company, description, rules)

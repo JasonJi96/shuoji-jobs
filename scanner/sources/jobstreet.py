@@ -21,23 +21,22 @@ def fetch(rules: dict[str, Any], lookback_days: int, token: str) -> tuple[list[d
     try:
         require_token(token)
         window = posted_within_bucket(lookback_days)
-        keywords = list(rules.get("jobstreet_keywords") or [])
+        keywords = [item for item in (rules.get("jobstreet_keywords") or []) if str(item).strip()]
         items: list[dict] = []
         for location in ("Kuala Lumpur", "Selangor"):
-            found = run_actor(
-                ACTOR,
-                {
-                    "keywords": keywords,
-                    "location": location,
-                    "country": "MY",
-                    "postedWithinDays": window,
-                    "sortBy": "date",
-                    "includeDescription": True,
-                    "maxJobsPerSearch": 30,
-                },
-                token,
-                timeout_secs=1200,
-            )
+            payload: dict[str, Any] = {
+                "location": location,
+                "country": "MY",
+                "postedWithinDays": window,
+                "sortBy": "date",
+                "includeDescription": True,
+                "maxJobsPerSearch": 10000,
+                "maxItems": 10000,
+            }
+            # An empty keyword list asks JobStreet for every job in that location.
+            if keywords:
+                payload["keywords"] = keywords
+            found = run_actor(ACTOR, payload, token, timeout_secs=3600)
             items.extend(found)
     except Exception as exc:
         return [], str(exc)

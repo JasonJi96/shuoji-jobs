@@ -97,6 +97,37 @@ broad_location:
   - wfh
   - hybrid
 
+# 岗位标题是餐饮、厨房或宴会就丢掉，豪华酒店也一样。只看标题，避免前台正文里提到餐厅被误伤。
+food_service_titles:
+  - f&b
+  - f & b
+  - food & beverage
+  - food and beverage
+  - culinary
+  - kitchen
+  - chef
+  - pastry
+  - baker
+  - bakery
+  - cook
+  - commis
+  - barista
+  - bartender
+  - waiter
+  - waitress
+  - stewarding
+  - banquet
+  - catering
+  - restaurant
+  - dining
+  - 餐饮
+  - 厨房
+  - 厨师
+  - 烘焙
+  - 点心
+  - 西厨
+  - 中厨
+
 # 公司名或标题里出现这些词，视为酒店/度假村/服务式公寓。
 hotel_keywords:
   - hotel
@@ -109,8 +140,12 @@ hotel_keywords:
   - short stay
 
 # 只看公司名。标题里的 hospitality 经常是汽车销售或课程名称。
+# Genting 单独出现时多半是云顶这个地名，所以也只认公司名。
 hotel_company_keywords:
   - hospitality
+
+hotel_company_brands:
+  - Genting Malaysia
 
 # 品牌在公司、标题或正文里出现即可。短词用单词边界，在代码里处理。
 hotel_brands:
@@ -176,7 +211,6 @@ hotel_brands:
   - Dorsett
   - The RuMa
   - RuMa Hotel
-  - Genting
   - Resorts World
   - Berjaya Hotel
   - Berjaya Resort
@@ -260,45 +294,30 @@ tiktok_topics:
   - 本地生活
   - 本地服务
 
+# 宽搜索。LinkedIn 空关键词会返回 0 条，所以只搜实习本身，雇主交给本地规则。
 linkedin_queries:
-  - hotel internship
-  - hospitality internship
-  - front office internship
-  - housekeeping internship
-  - concierge internship
-  - industrial training hotel
-  - Agoda internship
-  - Trip.com internship
-  - Booking.com internship
-  - Klook internship
-  - Traveloka internship
-  - TikTok travel internship
-  - TikTok local services internship
+  - internship
 
-jobstreet_keywords:
-  - hotel internship
-  - hospitality internship
-  - front office internship
-  - housekeeping internship
-  - industrial training hotel
-  - Agoda internship
-  - Trip.com internship
-  - Booking.com internship
-  - Klook internship
-  - Traveloka internship
-  - TikTok travel internship
+# 留空表示按地点列出该时间窗里的全部职位，再在本地筛选。
+jobstreet_keywords: []
 
 hiredly_ota_keywords: "Agoda, Trip.com, Ctrip, Booking.com, Klook, Traveloka, Expedia, Airbnb, TikTok, ByteDance, Hotels.com, Skyscanner, Trivago, KKday"
 
 # Prosple 没有列表搜索的稳定接口。这些是已经能打开的雇主页，外加几条搜索页。
 prosple_start_urls:
+  - https://my.prosple.com/search-jobs?keywords=internship&locations=Kuala%20Lumpur
+  - https://my.prosple.com/search-jobs?keywords=internship&locations=Selangor
+  - https://my.prosple.com/search-jobs?keywords=industrial%20training&locations=Kuala%20Lumpur
   - https://my.prosple.com/search-jobs?keywords=hospitality&locations=Kuala%20Lumpur
   - https://my.prosple.com/search-jobs?keywords=hotel%20internship&locations=Kuala%20Lumpur
   - https://my.prosple.com/search-jobs?keywords=Agoda
   - https://my.prosple.com/search-jobs?keywords=Klook
+  - https://my.prosple.com/search-jobs?keywords=Traveloka
   - https://my.prosple.com/graduate-employers/accor-group-of-hotel-malaysia/jobs-internships
   - https://my.prosple.com/graduate-employers/hyatt-malaysia/jobs-internships
+  - https://my.prosple.com/graduate-employers/hilton-malaysia/jobs-internships
   - https://my.prosple.com/graduate-employers/aloft-by-marriott-kuala-lumpur-sentral/jobs-internships
   - https://my.prosple.com/graduate-employers/shangri-la-hotels-malaysia/jobs-internships
   - https://my.prosple.com/graduate-employers/klook/jobs-internships
   - https://my.prosple.com/graduate-employers/klook-malaysia/jobs-internships
+  - https://my.prosple.com/graduate-employers/guestready/jobs-internships

@@ -26,7 +26,7 @@ def fetch(rules: dict[str, Any], lookback_days: int, token: str) -> tuple[list[d
                 "pageFunction": PAGE_FUNCTION,
                 "proxyConfiguration": {"useApifyProxy": True, "apifyProxyGroups": ["RESIDENTIAL"]},
                 "useChrome": True,
-                "maxPagesPerCrawl": 70,
+                "maxPagesPerCrawl": 150,
                 "maxCrawlingDepth": 1,
                 "maxConcurrency": 4,
                 "pageLoadTimeoutSecs": 45,
