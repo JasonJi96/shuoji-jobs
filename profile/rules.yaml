@@ -248,34 +248,23 @@ hotel_brands:
   - Mondrian
 
 # OTA 任意实习。只看公司名和标题，避免正文里顺口提到就被算进去。
+# 只留在吉隆坡有办公室的公司。雪兰莪的办公室不算。
 ota_brands:
   - Agoda
   - Trip.com
   - Trip com
   - Ctrip
+  - Skyscanner
+  - Qunar
   - Booking.com
   - Booking com
   - Booking Holdings
   - Klook
   - Traveloka
-  - Expedia
-  - Hotels.com
-  - Airbnb
-  - Skyscanner
-  - Trivago
-  - Tiket.com
-  - Tiket
-  - Tripadvisor
-  - TripAdvisor
   - KKday
   - KK day
-  - GetYourGuide
-  - Get Your Guide
-  - Kayak
-  - Hostelworld
-  - Pelago
-  - MakeMyTrip
-  - Pegipegi
+  - AirAsia MOVE
+  - Wego
 
 # 公司或标题是 TikTok / ByteDance，并且正文涉及酒旅或本地服务。
 tiktok_companies:
@@ -301,7 +290,7 @@ linkedin_queries:
 # 留空表示按地点列出该时间窗里的全部职位，再在本地筛选。
 jobstreet_keywords: []
 
-hiredly_ota_keywords: "Agoda, Trip.com, Ctrip, Booking.com, Klook, Traveloka, Expedia, Airbnb, TikTok, ByteDance, Hotels.com, Skyscanner, Trivago, KKday"
+hiredly_ota_keywords: "Agoda, Trip.com, Ctrip, Skyscanner, Qunar, Booking.com, Klook, Traveloka, KKday, AirAsia MOVE, Wego, TikTok, ByteDance"
 
 # Prosple 没有列表搜索的稳定接口。这些是已经能打开的雇主页，外加几条搜索页。
 prosple_start_urls:
