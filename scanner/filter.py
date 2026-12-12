@@ -180,6 +180,18 @@ def _employer(title: str, company: str, description: str, rules: dict[str, Any])
             return None
         return "tiktok", f"TikTok 酒旅 · {topic}"
 
+    # Cruise names are checked before hotel brands so "Resorts World Cruises"
+    # is not swallowed by the hotel brand "Resorts World".
+    for key, category, label in (
+        ("cruise_brands", "cruise", "邮轮"),
+        ("tourism_brands", "tourism", "旅游"),
+        ("event_brands", "events", "赛事"),
+        ("exhibition_brands", "exhibition", "会展"),
+    ):
+        hit = has_any(company_title, rules.get(key) or [])
+        if hit:
+            return category, f"{label} · {hit}"
+
     brand = has_any(company_title, rules.get("hotel_brands") or [])
     if brand:
         return "hotel", f"酒店 · {brand}"

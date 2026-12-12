@@ -11,7 +11,7 @@
       "sources": {
         "linkedin": {
           "fetched": 345,
-          "kept": 2,
+          "kept": 5,
           "error": ""
         },
         "hiredly": {
@@ -21,7 +21,7 @@
         },
         "jobstreet": {
           "fetched": 20002,
-          "kept": 4,
+          "kept": 5,
           "error": ""
         },
         "prosple": {
@@ -35,8 +35,8 @@
           "error": ""
         }
       },
-      "kept_total": 12,
-      "stored_total": 12
+      "kept_total": 16,
+      "stored_total": 16
     }
   ]
 }

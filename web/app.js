@@ -9,6 +9,10 @@ const SOURCE_LABELS = {
 const CATEGORY_LABELS = {
   hotel: "酒店",
   ota: "OTA",
+  cruise: "邮轮",
+  tourism: "旅游",
+  events: "赛事",
+  exhibition: "会展",
   tiktok: "TikTok",
 };
 
