@@ -1,0 +1,232 @@
+from datetime import date
+from pathlib import Path
+
+import yaml
+
+from scanner.filter import date_fit, find_ranges, screen
+
+RULES = yaml.safe_load((Path(__file__).resolve().parents[1] / "profile" / "rules.yaml").read_text())
+
+
+def _job(**overrides):
+    base = {
+        "source": "linkedin",
+        "external_id": "1",
+        "title": "Front Office Intern",
+        "company": "Marriott International",
+        "location": "Kuala Lumpur",
+        "url": "https://example.com/job",
+        "posted_at": "2026-12-01",
+        "description": "Support the front desk.",
+        "employment_type": "",
+    }
+    base.update(overrides)
+    return base
+
+
+def test_hotel_internship_in_kl_is_kept():
+    kept = screen(_job(), RULES)
+    assert kept is not None
+    assert kept["category"] == "hotel"
+    assert kept["date_fit"] == "unspecified"
+    assert kept["location_note"] == ""
+    assert "Marriott" in kept["reason"]
+
+
+def test_ota_any_role_is_kept():
+    kept = screen(
+        _job(title="Software Engineer Intern", company="Agoda", description="Build search tools."),
+        RULES,
+    )
+    assert kept is not None
+    assert kept["category"] == "ota"
+
+
+def test_tiktok_travel_is_kept_and_other_tiktok_is_not():
+    kept = screen(
+        _job(
+            title="Local Services Intern",
+            company="TikTok",
+            description="Support the local services team for hotels and travel merchants.",
+        ),
+        RULES,
+    )
+    assert kept is not None
+    assert kept["category"] == "tiktok"
+
+    rejected = screen(
+        _job(title="Software Engineer Intern", company="TikTok", description="Ranking models."),
+        RULES,
+    )
+    assert rejected is None
+
+
+def test_international_is_not_an_internship_word():
+    rejected = screen(
+        _job(title="International Relations Officer", company="Hilton Kuala Lumpur"),
+        RULES,
+    )
+    assert rejected is None
+
+
+def test_management_trainee_without_intern_is_dropped():
+    rejected = screen(
+        _job(title="Management Trainee", company="Hyatt Regency Kuala Lumpur", description="Full-time graduate program."),
+        RULES,
+    )
+    assert rejected is None
+
+
+def test_full_time_hotel_job_is_dropped():
+    assert screen(_job(title="Front Office Supervisor", description="Permanent role."), RULES) is None
+
+
+def test_full_time_role_that_only_asks_for_past_internship_experience_is_dropped():
+    rejected = screen(
+        _job(
+            title="Rising Fans - Leader in Training",
+            company="Mandarin Oriental",
+            employment_type="Full time",
+            description="Minimum 3 – 6 months’ internship experience in Food & Beverage.",
+        ),
+        RULES,
+    )
+    assert rejected is None
+
+
+def test_industrial_training_counts():
+    kept = screen(_job(title="Industrial Training - Rooms Division", company="Shangri-La Kuala Lumpur"), RULES)
+    assert kept is not None
+    assert kept["category"] == "hotel"
+
+
+def test_penang_is_dropped_even_for_a_hotel():
+    assert screen(_job(location="Bukit Mertajam, Pulau Pinang"), RULES) is None
+
+
+def test_kl_and_penang_together_stays():
+    kept = screen(_job(location="Kuala Lumpur / Penang"), RULES)
+    assert kept is not None
+
+
+def test_empty_location_is_flagged_when_the_employer_matches():
+    kept = screen(_job(location="", description="Join the front office team."), RULES)
+    assert kept is not None
+    assert kept["location_note"] == "地点未标明"
+
+
+def test_empty_location_that_names_penang_in_the_text_is_dropped():
+    rejected = screen(
+        _job(location="", description="This internship is based in Penang only."),
+        RULES,
+    )
+    assert rejected is None
+
+
+def test_malaysia_wide_ota_role_is_kept():
+    kept = screen(
+        _job(title="Marketing Intern", company="Klook", location="Malaysia", description="Remote within Malaysia."),
+        RULES,
+    )
+    assert kept is not None
+    assert kept["category"] == "ota"
+
+
+def test_other_malaysian_city_is_dropped():
+    assert screen(_job(location="Ipoh, Perak"), RULES) is None
+
+
+def test_hotel_mention_in_the_description_only_is_not_enough():
+    rejected = screen(
+        _job(
+            title="Marketing Intern",
+            company="Acme Sdn Bhd",
+            description="You will pitch campaigns to hotels.",
+        ),
+        RULES,
+    )
+    assert rejected is None
+
+
+def test_brand_mentioned_only_as_a_client_is_not_enough():
+    rejected = screen(
+        _job(
+            title="Marketing Intern",
+            company="Private Advertiser",
+            description="Deal with brands such as Zus Coffee, Uniqlo, Hilton.",
+        ),
+        RULES,
+    )
+    assert rejected is None
+
+
+def test_hospitality_in_a_car_dealer_title_is_not_enough():
+    rejected = screen(
+        _job(
+            title="Internship - Customer Service/Hospitality",
+            company="Auto Bavaria",
+            description="Certificate in Customer Service/Hospitality.",
+        ),
+        RULES,
+    )
+    assert rejected is None
+
+
+def test_short_stay_operator_is_kept():
+    kept = screen(
+        _job(
+            title="Guest Support Intern (Hospitality / Short-Stay)",
+            company="The Stay Hub Living",
+            description="Look after guest stays.",
+        ),
+        RULES,
+    )
+    assert kept is not None
+    assert kept["category"] == "hotel"
+
+
+def test_date_range_outside_the_window_is_dropped():
+    rejected = screen(
+        _job(description="Internship period: 1 November 2026 - 31 December 2026."),
+        RULES,
+    )
+    assert rejected is None
+
+
+def test_date_range_that_overlaps_is_kept():
+    kept = screen(_job(description="From 1 June 2027 to 31 August 2027."), RULES)
+    assert kept is not None
+    assert kept["date_fit"] == "overlap"
+
+
+def test_start_plus_duration_after_the_window_is_dropped():
+    rejected = screen(_job(description="Starting 1 August 2027 for 6 months."), RULES)
+    assert rejected is None
+
+
+def test_unspecified_dates_stay():
+    assert date_fit("Join us as soon as you can.") == "unspecified"
+
+
+def test_month_range_uses_the_whole_end_month():
+    ranges = find_ranges("January 2027 - July 2027")
+    assert ranges == [(date(2027, 1, 1), date(2027, 7, 31))]
+    assert date_fit("January 2027 - July 2027") == "overlap"
+
+
+def test_malaysian_numeric_dates():
+    ranges = find_ranges("01/02/2027 - 30/06/2027")
+    assert ranges == [(date(2027, 2, 1), date(2027, 6, 30))]
+
+
+def test_intake_month_without_an_end_is_not_a_range():
+    assert find_ranges("February/March 2027 intake") == []
+    assert date_fit("February/March 2027 intake") == "unspecified"
+
+
+def test_source_internship_tag_counts_when_the_title_does_not_say_intern():
+    kept = screen(
+        _job(title="Rooms Division", company="Hilton Kuala Lumpur", employment_type="internship"),
+        RULES,
+    )
+    assert kept is not None

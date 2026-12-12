@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>酒旅实习监控</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow">Kuala Lumpur · 2027.01–2027.07</p>
+    <h1>酒旅实习监控</h1>
+    <p class="lede">酒店、OTA 和 TikTok 酒旅或本地服务的实习。每 3 天扫一轮，也可以随时手动跑。</p>
+    <p class="status" id="status">正在读取岗位…</p>
+    <p class="actions">
+      <a href="https://github.com/JasonJi96/shuoji-jobs/actions/workflows/scan.yml">手动跑一轮</a>
+    </p>
+  </header>
+
+  <section class="filters" aria-label="筛选">
+    <label>渠道
+      <select id="source">
+        <option value="">全部</option>
+        <option value="linkedin">LinkedIn</option>
+        <option value="hiredly">Hiredly</option>
+        <option value="prosple">Prosple</option>
+        <option value="jobstreet">Jobstreet</option>
+        <option value="graduan">Graduan</option>
+      </select>
+    </label>
+    <label>类别
+      <select id="category">
+        <option value="">全部</option>
+        <option value="hotel">酒店</option>
+        <option value="ota">OTA</option>
+        <option value="tiktok">TikTok</option>
+      </select>
+    </label>
+    <label class="check">
+      <input id="fresh" type="checkbox">
+      只看本轮新发现
+    </label>
+    <label class="grow">搜索
+      <input id="query" type="search" placeholder="公司、岗位或地点">
+    </label>
+  </section>
+
+  <p class="count" id="count"></p>
+  <main id="list"></main>
+  <section class="log" id="log" hidden></section>
+  <noscript><p>这个页面需要 JavaScript 才能列出岗位。</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
