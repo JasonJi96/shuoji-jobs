@@ -1,0 +1,304 @@
+# 筛选规则。改名单后不用改代码。下次扫描会读这份文件。
+
+window:
+  start: "2027-01-01"
+  end: "2027-07-31"
+
+interval_days: 3
+first_lookback_days: 30
+later_lookback_days: 4
+
+# 标题或正文里要出现这些，才算实习。纯全职、Management Trainee 不会被留下。
+internship_patterns:
+  - '\binternships?\b'
+  - '\binterns?\b'
+  - '\bpracticums?\b'
+  - 'industrial\s+training'
+  - 'industrial\s+attachment'
+  - '实习'
+
+# 地点字段或正文里出现这些，视为吉隆坡及巴生谷。
+klang_valley:
+  - kuala lumpur
+  - klang valley
+  - selangor
+  - petaling jaya
+  - petaling
+  - subang
+  - shah alam
+  - puchong
+  - cyberjaya
+  - putrajaya
+  - ampang
+  - cheras
+  - bangsar
+  - damansara
+  - mont kiara
+  - bukit bintang
+  - klcc
+  - kl sentral
+  - bukit jalil
+  - sri petaling
+  - kepong
+  - gombak
+  - setapak
+  - wangsa maju
+  - kajang
+  - bangi
+  - sepang
+  - mid valley
+  - klang
+
+# 单独出现才算，避免把 klang 误判成别的词。用单词边界。
+klang_valley_words:
+  - kl
+
+# 主地点在这些地方就丢掉。吉隆坡和它们同时出现时，仍保留。
+excluded_places:
+  - penang
+  - pulau pinang
+  - george town
+  - georgetown
+  - bayan lepas
+  - butterworth
+  - johor bahru
+  - johor
+  - iskandar
+  - singapore
+  - bangkok
+  - jakarta
+  - bali
+  - phuket
+  - hong kong
+  - sarawak
+  - sabah
+  - kuching
+  - kota kinabalu
+  - ipoh
+  - perak
+  - melaka
+  - malacca
+  - kuantan
+  - pahang
+  - kedah
+  - langkawi
+  - terengganu
+  - kelantan
+  - negeri sembilan
+  - seremban
+  - labuan
+  - miri
+
+# 地点写成全国或远程，且雇主已命中时保留。
+broad_location:
+  - malaysia
+  - remote
+  - work from home
+  - wfh
+  - hybrid
+
+# 公司名或标题里出现这些词，视为酒店/度假村/服务式公寓。
+hotel_keywords:
+  - hotel
+  - resort
+  - serviced apartment
+  - serviced residence
+  - service apartment
+  - executive apartments
+  - short-stay
+  - short stay
+
+# 只看公司名。标题里的 hospitality 经常是汽车销售或课程名称。
+hotel_company_keywords:
+  - hospitality
+
+# 品牌在公司、标题或正文里出现即可。短词用单词边界，在代码里处理。
+hotel_brands:
+  - Marriott
+  - Ritz-Carlton
+  - Ritz Carlton
+  - St. Regis
+  - St Regis
+  - Westin
+  - Sheraton
+  - Le Meridien
+  - Le Méridien
+  - Aloft
+  - Courtyard by Marriott
+  - W Kuala Lumpur
+  - Hilton
+  - Conrad
+  - DoubleTree
+  - Waldorf
+  - Hampton by Hilton
+  - Canopy by Hilton
+  - InterContinental
+  - Holiday Inn
+  - Crowne Plaza
+  - Hotel Indigo
+  - Kimpton
+  - Six Senses
+  - voco
+  - Accor
+  - Sofitel
+  - Pullman
+  - Novotel
+  - Mercure
+  - ibis
+  - Fairmont
+  - Raffles
+  - Swissotel
+  - Movenpick
+  - Mövenpick
+  - Hyatt
+  - Andaz
+  - Alila
+  - Shangri-La
+  - Shangri La
+  - Traders Hotel
+  - Mandarin Oriental
+  - Four Seasons
+  - Banyan Tree
+  - Angsana
+  - Anantara
+  - Avani
+  - Minor Hotels
+  - NH Hotel
+  - NH Collection
+  - Wyndham
+  - Ramada
+  - Radisson
+  - Kempinski
+  - Capella
+  - The Peninsula
+  - Peninsula Hotel
+  - Langham
+  - Dorsett
+  - The RuMa
+  - RuMa Hotel
+  - Genting
+  - Resorts World
+  - Berjaya Hotel
+  - Berjaya Resort
+  - Sunway Resort
+  - Sunway Hotel
+  - Ascott
+  - Citadines
+  - Somerset
+  - Fraser Suites
+  - Frasers Hospitality
+  - Capri by Fraser
+  - Oakwood
+  - Pan Pacific
+  - PARKROYAL
+  - Hotel Jen
+  - Rosewood
+  - Jumeirah
+  - Taj Hotels
+  - Oberoi
+  - Best Western
+  - Tune Hotel
+  - OYO
+  - Millennium Hotel
+  - Grand Millennium
+  - Corus Hotel
+  - Impiana
+  - Eastern & Oriental
+  - The Datai
+  - Como Hotels
+  - Bvlgari Hotel
+  - EQ Hotel
+  - Hotel Stripes
+  - The Chow Kit
+  - Pavilion Hotel
+  - Mondrian
+
+# OTA 任意实习。只看公司名和标题，避免正文里顺口提到就被算进去。
+ota_brands:
+  - Agoda
+  - Trip.com
+  - Trip com
+  - Ctrip
+  - Booking.com
+  - Booking com
+  - Booking Holdings
+  - Klook
+  - Traveloka
+  - Expedia
+  - Hotels.com
+  - Airbnb
+  - Skyscanner
+  - Trivago
+  - Tiket.com
+  - Tiket
+  - Tripadvisor
+  - TripAdvisor
+  - KKday
+  - KK day
+  - GetYourGuide
+  - Get Your Guide
+  - Kayak
+  - Hostelworld
+  - Pelago
+  - MakeMyTrip
+  - Pegipegi
+
+# 公司或标题是 TikTok / ByteDance，并且正文涉及酒旅或本地服务。
+tiktok_companies:
+  - TikTok
+  - ByteDance
+
+tiktok_topics:
+  - travel
+  - hotel
+  - hospitality
+  - tourism
+  - local service
+  - local services
+  - accommodation
+  - 酒旅
+  - 本地生活
+  - 本地服务
+
+linkedin_queries:
+  - hotel internship
+  - hospitality internship
+  - front office internship
+  - housekeeping internship
+  - concierge internship
+  - industrial training hotel
+  - Agoda internship
+  - Trip.com internship
+  - Booking.com internship
+  - Klook internship
+  - Traveloka internship
+  - TikTok travel internship
+  - TikTok local services internship
+
+jobstreet_keywords:
+  - hotel internship
+  - hospitality internship
+  - front office internship
+  - housekeeping internship
+  - industrial training hotel
+  - Agoda internship
+  - Trip.com internship
+  - Booking.com internship
+  - Klook internship
+  - Traveloka internship
+  - TikTok travel internship
+
+hiredly_ota_keywords: "Agoda, Trip.com, Ctrip, Booking.com, Klook, Traveloka, Expedia, Airbnb, TikTok, ByteDance, Hotels.com, Skyscanner, Trivago, KKday"
+
+# Prosple 没有列表搜索的稳定接口。这些是已经能打开的雇主页，外加几条搜索页。
+prosple_start_urls:
+  - https://my.prosple.com/search-jobs?keywords=hospitality&locations=Kuala%20Lumpur
+  - https://my.prosple.com/search-jobs?keywords=hotel%20internship&locations=Kuala%20Lumpur
+  - https://my.prosple.com/search-jobs?keywords=Agoda
+  - https://my.prosple.com/search-jobs?keywords=Klook
+  - https://my.prosple.com/graduate-employers/accor-group-of-hotel-malaysia/jobs-internships
+  - https://my.prosple.com/graduate-employers/hyatt-malaysia/jobs-internships
+  - https://my.prosple.com/graduate-employers/aloft-by-marriott-kuala-lumpur-sentral/jobs-internships
+  - https://my.prosple.com/graduate-employers/shangri-la-hotels-malaysia/jobs-internships
+  - https://my.prosple.com/graduate-employers/klook/jobs-internships
+  - https://my.prosple.com/graduate-employers/klook-malaysia/jobs-internships

@@ -1,0 +1,67 @@
+name: 扫描实习岗位
+
+on:
+  schedule:
+    # 每天 09:00（上海）。脚本会在距上次成功不足 3 天时直接退出。
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: 回溯天数。留空则自动：第一次 30 天，之后 4 天。
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan-internships
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Scan
+        id: scan
+        continue-on-error: true
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          LOOKBACK_DAYS: ${{ inputs.lookback_days }}
+        run: |
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            python -m scanner --scheduled
+          elif [ -n "$LOOKBACK_DAYS" ]; then
+            python -m scanner --lookback-days "$LOOKBACK_DAYS"
+          else
+            python -m scanner
+          fi
+
+      - name: Commit results
+        if: always()
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data/jobs.json web/data/state.json
+          if git diff --cached --quiet; then
+            echo "No data changes"
+            exit 0
+          fi
+          git commit -m "Update internship listings"
+          git push origin "HEAD:${BRANCH}"
+
+      - name: Report scan failure
+        if: steps.scan.outcome == 'failure'
+        run: exit 1

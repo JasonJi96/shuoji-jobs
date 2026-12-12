@@ -1,0 +1,42 @@
+{
+  "last_success_at": "2026-12-12T19:41:14.328268+00:00",
+  "last_lookback_days": 30,
+  "interval_days": 3,
+  "runs": [
+    {
+      "started_at": "2026-12-12T19:41:14.328268+00:00",
+      "finished_at": "2026-12-12T19:41:14.328268+00:00",
+      "trigger": "manual",
+      "lookback_days": 30,
+      "sources": {
+        "linkedin": {
+          "fetched": 173,
+          "kept": 2,
+          "error": ""
+        },
+        "hiredly": {
+          "fetched": 561,
+          "kept": 10,
+          "error": ""
+        },
+        "jobstreet": {
+          "fetched": 610,
+          "kept": 6,
+          "error": ""
+        },
+        "prosple": {
+          "fetched": 1,
+          "kept": 1,
+          "error": ""
+        },
+        "graduan": {
+          "fetched": 17,
+          "kept": 0,
+          "error": ""
+        }
+      },
+      "kept_total": 15,
+      "stored_total": 15
+    }
+  ]
+}
