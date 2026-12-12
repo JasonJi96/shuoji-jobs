@@ -123,6 +123,15 @@ def test_empty_location_that_names_penang_in_the_text_is_dropped():
     assert rejected is None
 
 
+def test_kl_ota_offices_are_kept_and_companies_without_one_are_not():
+    for company in ("AirAsia MOVE", "Wego", "Qunar"):
+        kept = screen(_job(title="Marketing Intern", company=company), RULES)
+        assert kept is not None
+        assert kept["category"] == "ota"
+    for company in ("Expedia Group", "Airbnb", "Tiket.com", "Tripadvisor", "Hostelworld"):
+        assert screen(_job(title="Marketing Intern", company=company), RULES) is None
+
+
 def test_malaysia_wide_ota_role_is_kept():
     kept = screen(
         _job(title="Marketing Intern", company="Klook", location="Malaysia", description="Remote within Malaysia."),
