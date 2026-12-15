@@ -159,7 +159,7 @@ tracks:
   - category: hotel
     label: 酒店
     terms: [hotel, hotels, resort, resorts, hospitality, serviced apartment, serviced apartments, 酒店, 度假, 民宿, 服务式公寓, 公寓式酒店, 住宿, 款待, 乐园]
-    description_terms: [度假区, 度假村, 服务式公寓, 酒店集团, hospitality, hotel group]
+    description_terms: [度假区, 度假村, 服务式公寓, 酒店集团, hotel group]
     industries: [hospitality, hotels, hotel]
   - category: tourism
     label: 旅游

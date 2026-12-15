@@ -115,6 +115,21 @@ def test_resort_stays_a_hotel_when_the_description_mentions_tourism():
     assert kept["direction"] == "酒店"
 
 
+def test_hospitality_arrangements_in_a_car_company_does_not_count():
+    assert (
+        screen_city(
+            _job(
+                title="CEO Office Assistant Intern",
+                company="大连保时捷中心",
+                description="Prepare travel agendas and hospitality arrangements for the office.",
+                industries="Machinery Manufacturing",
+            ),
+            CITY,
+        )
+        is None
+    )
+
+
 def test_mentioning_an_exhibition_or_booking_hotels_does_not_count():
     assert (
         screen_city(
