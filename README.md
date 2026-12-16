@@ -59,6 +59,10 @@ Prosple 会拦机房 IP。扫描用 Apify 的住宅代理打开雇主页。住�
 
 雇主品牌、搜索词、Prosple 雇主页都在 [profile/rules.yaml](profile/rules.yaml)。改完后手动跑一轮就会生效。
 
+## 其他城市
+
+上海、深圳只扫 LinkedIn，规则在 [profile/city_linkedin.yaml](profile/city_linkedin.yaml)。这一套不读吉隆坡的雇主名单。全量按「实习」和 internship 把城市里的职位拉下来，入表前再按她的专业留下酒店、旅游、OTA、邮轮、赛事、会展，并去掉餐饮标题、管培和实习窗口对不上的岗位。加城市时在这份文件的 `cities` 里加名称、LinkedIn 地点编号和地点词。
+
 ## 本地扫描
 
 ```bash

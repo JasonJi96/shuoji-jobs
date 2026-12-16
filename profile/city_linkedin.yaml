@@ -1,0 +1,174 @@
+# 上海、深圳这条线单独用。只扫 LinkedIn。
+# 不要改 profile/rules.yaml，吉隆坡那套雇主名单保持不动。
+# 以后加城市：在 cities 里加一条 label、geo_id 和地点词。
+
+window:
+  start: "2027-01-01"
+  end: "2027-07-31"
+
+lookback_days: 30
+
+# 全量按实习词拉，不按雇主名单搜。入表前再用下面的适合度规则过滤。
+queries:
+  - 实习
+  - internship
+
+cities:
+  - label: 上海
+    geo_id: "102772228"
+    terms:
+      - shanghai
+      - 上海
+      - pudong
+      - 浦东
+      - jingan
+      - 静安
+      - huangpu
+      - 黄浦
+      - xuhui
+      - 徐汇
+      - changning
+      - 长宁
+      - hongqiao
+      - 虹桥
+      - minhang
+      - 闵行
+      - yangpu
+      - 杨浦
+      - hongkou
+      - 虹口
+      - 普陀
+      - baoshan
+      - 宝山
+      - songjiang
+      - 松江
+      - jiading
+      - 嘉定
+      - qingpu
+      - 青浦
+      - fengxian
+      - 奉贤
+      - jinshan
+      - 金山
+      - chongming
+      - 崇明
+      - lujiazui
+      - 陆家嘴
+  - label: 深圳
+    geo_id: "106750182"
+    terms:
+      - shenzhen
+      - 深圳
+      - nanshan
+      - 南山
+      - futian
+      - 福田
+      - luohu
+      - 罗湖
+      - yantian
+      - 盐田
+      - baoan
+      - 宝安
+      - longgang
+      - 龙岗
+      - longhua
+      - 龙华
+      - pingshan
+      - 坪山
+      - guangming
+      - 光明区
+      - dapeng
+      - 大鹏
+      - shekou
+      - 蛇口
+      - qianhai
+      - 前海
+      - houhai
+      - 后海
+
+# 标题里出现这些才算实习。正文里的「实习经历」不够，除非标题本身就是实习。
+title_internship:
+  - 实习
+  - intern
+  - internship
+
+# 管培是毕业项目，不是学校这次实习。
+graduate_programmes:
+  - management trainee
+  - 管培生
+  - 管理培训生
+  - 管理培训生计划
+
+# 标题是餐饮、厨房或宴会就丢掉。只看标题。
+food_titles:
+  - f&b
+  - f & b
+  - food & beverage
+  - food and beverage
+  - culinary
+  - kitchen
+  - chef
+  - pastry
+  - baker
+  - bakery
+  - cook
+  - commis
+  - barista
+  - bartender
+  - waiter
+  - waitress
+  - stewarding
+  - banquet
+  - catering
+  - restaurant
+  - dining
+  - 餐饮
+  - 厨房
+  - 厨师
+  - 烘焙
+  - 点心
+  - 西厨
+  - 中厨
+  - 宴会
+
+# 公司名、标题，或 LinkedIn 的行业字段。不使用雇主品牌名单。
+# 描述里只认比较具体的说法，避免「可以出差」这类句子把无关公司留进来。
+# terms 只看公司名和标题。description_terms 只放能说明雇主本身是这类公司的说法。
+# 正文里的「参加展会」「可以预订机票酒店」「有赛事经历」不算。
+tracks:
+  - category: cruise
+    label: 邮轮
+    terms: [cruise, cruises, 邮轮, 游轮]
+    description_terms: []
+    industries: []
+  - category: exhibition
+    label: 会展
+    terms: [exhibition, exhibitions, mice, 会展, 展会, 会务]
+    description_terms: []
+    industries: [events services]
+  - category: events
+    label: 赛事
+    terms: [赛事, sports event]
+    description_terms: []
+    industries: []
+  - category: ota
+    label: OTA
+    terms: [在线旅游, 在线旅行, online travel]
+    description_terms: []
+    industries: []
+  - category: hotel
+    label: 酒店
+    terms: [hotel, hotels, resort, resorts, hospitality, serviced apartment, serviced apartments, 酒店, 度假, 民宿, 服务式公寓, 公寓式酒店, 住宿, 款待, 乐园]
+    description_terms: [度假区, 度假村, 服务式公寓, 酒店集团, hotel group]
+    industries: [hospitality, hotels, hotel]
+  - category: tourism
+    label: 旅游
+    terms: [tourism, travel, 旅游, 旅行社, 文旅, 酒旅]
+    description_terms: [旅行社]
+    industries: [travel arrangements, leisure, tourism]
+
+# 行业只有餐饮、公司名和标题也没有酒店，就丢掉。
+food_industries:
+  - food and beverage
+  - food & beverages
+  - restaurants
