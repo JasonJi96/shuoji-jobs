@@ -1,5 +1,5 @@
 {
-  "last_success_at": "2026-12-23T06:53:28.029225+00:00",
+  "last_success_at": "2026-12-26T06:58:56.369945+00:00",
   "last_lookback_days": 4,
   "interval_days": 3,
   "runs": [
@@ -142,6 +142,41 @@
       },
       "kept_total": 0,
       "stored_total": 23
+    },
+    {
+      "started_at": "2026-12-26T06:58:39.061901+00:00",
+      "finished_at": "2026-12-26T06:58:56.369945+00:00",
+      "trigger": "schedule",
+      "lookback_days": 4,
+      "sources": {
+        "linkedin": {
+          "fetched": 0,
+          "kept": 0,
+          "error": "缺少 APIFY_TOKEN"
+        },
+        "hiredly": {
+          "fetched": 221,
+          "kept": 21,
+          "error": ""
+        },
+        "jobstreet": {
+          "fetched": 0,
+          "kept": 0,
+          "error": "缺少 APIFY_TOKEN"
+        },
+        "prosple": {
+          "fetched": 0,
+          "kept": 0,
+          "error": "缺少 APIFY_TOKEN"
+        },
+        "graduan": {
+          "fetched": 0,
+          "kept": 0,
+          "error": ""
+        }
+      },
+      "kept_total": 21,
+      "stored_total": 44
     }
   ]
 }
